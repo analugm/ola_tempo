@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olá Tempo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="weather-card">
+
+    <div class="seasons-symbol">
+      <span class="season spring">✿</span>
+      <span class="season summer">☀</span>
+      <span class="season autumn">🍂</span>
+      <span class="season winter">❄</span>
+    </div>
+
+    <h1>☀️ Olá Tempo</h1>
+
+    <p>Descubra como está o tempo na sua cidade</p>
+
+    <input
+      type="text"
+      id="city-input"
+      placeholder="Digite uma cidade"
+    >
+
+    <button id="search-button">Buscar clima</button>
+
+    <div class="weather-result">
+      <h2 id="city-name">Olá, viajante!</h2>
+      <p id="loading-message"></p>
+      <p id="location-info">Sua próxima previsão começa aqui</p>
+      <h1 id="temperature">--°C</h1>
+      <p id="weather-description">Pesquise uma cidade para começar</p>
+
+      <div class="weather-details">
+        <p>
+          Sensação térmica:
+          <span id="feels-like">--°C</span>
+        </p>
+
+        <p>
+          Umidade do ar:
+          <span id="humidity">--%</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
