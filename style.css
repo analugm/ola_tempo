@@ -1,0 +1,303 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(232, 100, 165, 0.28),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(65, 190, 135, 0.25),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #100D19,
+      #19251F,
+      #100D19
+    );
+
+  color: #FAF9F6;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.weather-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.03)
+  );
+
+  color: #FFFFFF;
+  padding: 30px;
+  border-radius: 28px;
+  max-width: 440px;
+  margin: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(232, 100, 165, 0.12),
+    0 0 35px rgba(65, 190, 135, 0.10);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-8px) scale(1.01);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.4),
+    0 0 45px rgba(232, 100, 165, 0.22),
+    0 0 45px rgba(65, 190, 135, 0.18);
+}
+
+/* Símbolo das quatro estações */
+
+.seasons-symbol {
+  width: 120px;
+  height: 120px;
+  margin: 10px auto 25px;
+  border-radius: 50%;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.03)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0 0 30px rgba(232, 142, 170, 0.18),
+    0 0 45px rgba(100, 185, 155, 0.12),
+    inset 0 0 20px rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+
+  animation: seasons-float 5s ease-in-out infinite;
+}
+
+.season {
+  font-size: 35px;
+  line-height: 1;
+}
+
+.spring {
+  color: #FF9CCB;
+}
+
+.summer {
+  color: #FFD58A;
+}
+
+.autumn {
+  color: #D99A65;
+}
+
+.winter {
+  color: #BDE9F5;
+}
+
+@keyframes seasons-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+/* Títulos */
+
+h1 {
+  font-size: 42px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    90deg,
+    #FF9CCB,
+    #F9F4F7,
+    #91E5B9
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(
+    0 0 12px rgba(255, 156, 203, 0.2)
+  );
+}
+
+.weather-result {
+  margin-top: 30px;
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  text-align: center;
+}
+
+.weather-result h2 {
+  font-size: 25px;
+  color: #FAF9F6;
+}
+
+.weather-result h1 {
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -4px;
+
+  background: linear-gradient(
+    120deg,
+    #FF9CCB,
+    #FFFFFF,
+    #8BE5B5
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(
+    0 0 18px rgba(255, 156, 203, 0.25)
+  );
+
+  margin: 20px 0;
+}
+
+/* Campo de pesquisa */
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+
+  font-size: 15px;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+input:focus {
+  border: 2px solid #E88EAA;
+
+  box-shadow:
+    0 0 8px rgba(232, 142, 170, 0.3);
+}
+
+/* Botão */
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background-color: #E88EAA;
+  color: #FFFFFF;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+button:hover {
+  background-color: #D87596;
+  transform: translateY(-2px);
+}
+
+/* Informações meteorológicas */
+
+.weather-details {
+  margin-top: 20px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.weather-details p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.weather-details span {
+  color: #A6E6C1;
+  font-weight: bold;
+}
+
+#location-info {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+#loading-message {
+  color: #FFB8D5;
+  font-size: 14px;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 480px) {
+  body {
+    padding: 25px 12px;
+  }
+
+  .weather-card {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .weather-result h1 {
+    font-size: 65px;
+  }
+}
